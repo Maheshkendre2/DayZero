@@ -33,6 +33,13 @@ export class StreakService {
   }
 
   /**
+   * Publicly reload streaks from device storage
+   */
+  async loadStreaksFromStorage(): Promise<void> {
+    await this.initializeStreaks();
+  }
+
+  /**
    * Calculate days elapsed for streak based on formula:
    * Days = floor((CurrentDate - StartDate) / 86400000)
    */

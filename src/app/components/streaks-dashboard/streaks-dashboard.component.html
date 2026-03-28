@@ -16,20 +16,20 @@
       <div class="stats-container">
         <div class="stat-item">
           <p class="stat-label">Active Streaks</p>
-          <h2 class="stat-value">{{ streaks.length }}</h2>
+          <h2 class="stat-value">{{ streaks().length }}</h2>
         </div>
         <div class="stat-item">
           <p class="stat-label">Total Days</p>
-          <h2 class="stat-value">{{ totalDays }}</h2>
+          <h2 class="stat-value">{{ totalDays() }}</h2>
         </div>
       </div>
     </ion-card-content>
   </ion-card>
 
   <!-- Streaks List -->
-  <div class="streaks-container" *ngIf="streaks.length > 0; else emptyState">
+  <div class="streaks-container" *ngIf="streaks().length > 0; else emptyState">
     <app-streak-card
-      *ngFor="let streak of streaks"
+      *ngFor="let streak of streaks()"
       [streak]="streak"
       (deleted)="onStreakDeleted()"
       (reset)="onStreakReset()"
@@ -47,7 +47,7 @@
 
   <!-- Add Streak Modal -->
   <app-add-streak-modal
-    *ngIf="showAddModal"
+    *ngIf="showAddModal()"
     (close)="onCloseModal()"
     (streakAdded)="onStreakAdded()"
   ></app-add-streak-modal>
