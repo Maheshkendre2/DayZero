@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>DayZero</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onAddStreak()" color="primary">
+        <ion-icon slot="icon-only" name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Stats Card -->
+  <ion-card class="stats-card">
+    <ion-card-content>
+      <div class="stats-container">
+        <div class="stat-item">
+          <p class="stat-label">Active Streaks</p>
+          <h2 class="stat-value">{{ streaks.length }}</h2>
+        </div>
+        <div class="stat-item">
+          <p class="stat-label">Total Days</p>
+          <h2 class="stat-value">{{ totalDays }}</h2>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Streaks List -->
+  <div class="streaks-container" *ngIf="streaks.length > 0; else emptyState">
+    <app-streak-card
+      *ngFor="let streak of streaks"
+      [streak]="streak"
+      (deleted)="onStreakDeleted()"
+      (reset)="onStreakReset()"
+    ></app-streak-card>
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <ion-icon name="checkbox-outline"></ion-icon>
+      <p>No streaks yet</p>
+      <p class="subtitle">Tap the + button to start tracking your first streak!</p>
+    </div>
+  </ng-template>
+
+  <!-- Add Streak Modal -->
+  <app-add-streak-modal
+    *ngIf="showAddModal"
+    (close)="onCloseModal()"
+    (streakAdded)="onStreakAdded()"
+  ></app-add-streak-modal>
+</ion-content>

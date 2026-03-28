@@ -1,0 +1,59 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Add New Streak</h2>
+      <ion-button color="medium" (click)="onClose()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </div>
+
+    <form [formGroup]="form" class="modal-content">
+      <!-- Title Input -->
+      <ion-item>
+        <ion-label position="floating">Streak Name</ion-label>
+        <ion-input
+          formControlName="title"
+          type="text"
+          placeholder="e.g., Gym Workout"
+        ></ion-input>
+      </ion-item>
+      <p class="error-message" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+        Name is required (2+ characters)
+      </p>
+
+      <!-- Category Selection -->
+      <ion-item>
+        <ion-label>Category</ion-label>
+        <ion-select formControlName="category" interface="popover">
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Color Selection -->
+      <div class="color-selector">
+        <p>Color</p>
+        <div class="color-options">
+          <button
+            *ngFor="let color of colors"
+            type="button"
+            class="color-option"
+            [style.background-color]="color"
+            [class.selected]="form.get('color')?.value === color"
+            (click)="form.get('color')?.setValue(color)"
+          >
+            <ion-icon *ngIf="form.get('color')?.value === color" name="checkmark" color="white"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <ion-button color="medium" (click)="onClose()">Cancel</ion-button>
+      <ion-button color="primary" (click)="onAddStreak()" [disabled]="!isFormValid">
+        Create Streak
+      </ion-button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<ion-card class="streak-card" [style.border-left]="'4px solid ' + categoryColor">
+  <ion-card-content>
+    <div class="card-header">
+      <div class="header-info">
+        <h2 class="streak-title">{{ streak.title }}</h2>
+        <p class="streak-category">{{ streak.category }}</p>
+      </div>
+      <div class="milestone-badge" *ngIf="streak.milestone">
+        {{ milestoneBadge }}
+      </div>
+    </div>
+
+    <div class="days-counter">
+      <div class="days-number">{{ streak.daysCount }}</div>
+      <div class="days-label">days</div>
+    </div>
+
+    <div class="card-actions">
+      <ion-button color="danger" size="small" (click)="onResetStreak()">
+        <ion-icon slot="start" name="refresh"></ion-icon>
+        I Slipped Up
+      </ion-button>
+      <ion-button color="medium" size="small" (click)="onDeleteStreak()">
+        <ion-icon slot="start" name="trash"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>
+
+<!-- Reset Confirmation Alert -->
+<div *ngIf="showConfirmReset" class="alert-overlay" (click)="cancelReset()">
+  <div class="alert-dialog" (click)="$event.stopPropagation()">
+    <h3>Reset Streak?</h3>
+    <p>Are you sure you want to reset this streak? Your progress will be lost.</p>
+    <div class="alert-buttons">
+      <ion-button color="medium" (click)="cancelReset()">Cancel</ion-button>
+      <ion-button color="danger" (click)="confirmReset()">Reset</ion-button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Alert -->
+<div *ngIf="showConfirmDelete" class="alert-overlay" (click)="cancelDelete()">
+  <div class="alert-dialog" (click)="$event.stopPropagation()">
+    <h3>Delete Streak?</h3>
+    <p>This action cannot be undone. Do you want to delete this streak?</p>
+    <div class="alert-buttons">
+      <ion-button color="medium" (click)="cancelDelete()">Cancel</ion-button>
+      <ion-button color="danger" (click)="confirmDelete()">Delete</ion-button>
+    </div>
+  </div>
+</div>

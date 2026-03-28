@@ -1,0 +1,162 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.modal-dialog {
+  background: white;
+  border-radius: 12px 0 0 12px;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e8e8e8;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  ion-button {
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+}
+
+.modal-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+
+  ion-item {
+    --padding-start: 0;
+    --padding-end: 0;
+    margin-bottom: 20px;
+
+    ion-label {
+      font-weight: 500;
+      color: var(--ion-color-medium);
+    }
+
+    ion-input,
+    ion-select {
+      --padding-start: 0;
+    }
+  }
+
+  ion-input {
+    --padding-start: 0;
+
+    &::part(native) {
+      font-size: 16px;
+    }
+  }
+}
+
+.error-message {
+  margin: -16px 0 16px 0;
+  font-size: 12px;
+  color: var(--ion-color-danger);
+}
+
+.color-selector {
+  margin: 20px 0;
+
+  p {
+    margin: 0 0 12px 0;
+    font-weight: 500;
+    color: var(--ion-color-medium);
+  }
+}
+
+.color-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-origin: border-box;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &.selected {
+    border-color: white;
+    box-shadow: 0 0 0 2px var(--ion-text-color);
+
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #e8e8e8;
+  justify-content: flex-end;
+
+  ion-button {
+    flex: 0 1 120px;
+    --border-radius: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-dialog {
+    max-width: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+  }
+
+  .color-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

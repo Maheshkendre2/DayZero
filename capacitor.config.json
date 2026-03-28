@@ -1,0 +1,13 @@
+{
+  "appId": "com.dayzero.app",
+  "appName": "DayZero",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
