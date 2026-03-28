@@ -6,6 +6,9 @@ on:
       - main
       - develop
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,17 +38,18 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: '31'
+          packages: 'platform-tools platforms;android-31 build-tools;31.0.0'
+          accept-android-sdk-licenses: true
 
       - name: Add Capacitor Android
-        run: npx cap add android --confirm
+        run: npx cap add android --confirm || true
 
       - name: Sync Capacitor
         run: npx cap sync android
 
       - name: Build Debug APK
         working-directory: ./android
-        run: chmod +x ./gradlew && ./gradlew assembleDebug
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -54,4 +58,5 @@ jobs:
           name: DayZero-debug.apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
 
